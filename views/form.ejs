@@ -6,163 +6,36 @@
   <title>User Form</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .calendar {
-      width: 100%;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-      overflow:
-        hidden;
-    }
-
-    .calendar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px;
-      background:
-        #f8f9fa;
-      border-bottom: 1px solid #e9ecef;
-    }
-
-    .calendar table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .calendar th {
-      background: #e3f2fd;
-      padding: 12px 8px;
-      font-weight: 600;
-      text-align: center;
-      border-bottom: 2px solid #1976d2;
-      font-size: 0.9rem;
-    }
-
-    .calendar td {
-      height: 120px;
-      vertical-align: top;
-      cursor: pointer;
-      border: 1px solid #e9ecef;
-      padding: 6px;
-      position: relative;
-      transition: background-color 0.2s;
-      width: 14.28%;
-    }
-
-    .calendar td:hover {
-      background-color: #f5f5f5;
-    }
-
-    .calendar .day-number {
-      font-weight: 500;
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-    }
-
-    .today {
-      background: #fff3cd !important;
-      border: 2px solid #ffc107 !important;
-    }
-
-    .today .day-number {
-      color: #856404;
-      font-weight: bold;
-    }
-
-    .shift {
-      display: block;
-      font-size: 0.78rem;
-      margin-top: 3px;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .s1 {
-      background: #d1e7dd;
-      color: #0f5132;
-    }
-
-    .s2 {
-      background: #cff4fc;
-      color: #055160;
-    }
-
-    .s3 {
-      background: #f8d7da;
-      color: #842029;
-    }
-
-    .g {
-      background: #fff3cd;
-      color: #664d03;
-    }
-
-    .off {
-      background: #e2e3e5;
-      color: #41464b;
-    }
-
-    .req-off {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .note {
-      font-size: 0.75rem;
-      border-radius: 4px;
-      padding: 2px 4px;
-      display: block;
-      margin-top: 4px;
-    }
-
-    .summary {
-      margin-top: 20px;
-    }
-
-    .summary table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .summary th,
-    .summary td {
-      border: 1px solid #ddd;
-      padding: 8px;
-      text-align: center;
-    }
-
-    .summary th {
-      background: #f1f1f1;
-    }
-
-    #pen {
-      background-color: #fee2e2;
-      color: #991b1b;
-      border: none;
-      padding: 8px 12px;
-      display: flex;
-      justify-content:
-        center;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: background-color 0.2s;
-    }
-
-    .legend {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
-
-    .legend div {
-      font-size: 0.85rem;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-  </style>
+    .calendar { width: 100%; background: white; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); overflow:
+    hidden; }
+    .calendar-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background:
+    #f8f9fa; border-bottom: 1px solid #e9ecef; }
+    .calendar table { width: 100%; border-collapse: collapse; }
+    .calendar th { background: #e3f2fd; padding: 12px 8px; font-weight: 600; text-align: center; border-bottom: 2px
+    solid #1976d2; font-size: 0.9rem; }
+    .calendar td { height: 120px; vertical-align: top; cursor: pointer; border: 1px solid #e9ecef; padding: 6px;
+    position: relative; transition: background-color 0.2s; width: 14.28%; }
+    .calendar td:hover { background-color: #f5f5f5; }
+    .calendar .day-number { font-weight: 500; font-size: 0.9rem; margin-bottom: 4px; }
+    .today { background: #fff3cd !important; border: 2px solid #ffc107 !important; }
+    .today .day-number { color: #856404; font-weight: bold; }
+    .shift { display: block; font-size: 0.78rem; margin-top: 3px; padding: 2px 6px; border-radius: 6px; }
+    .s1 { background: #d1e7dd; color: #0f5132; }
+    .s2 { background: #cff4fc; color: #055160; }
+    .s3 { background: #f8d7da; color: #842029; }
+    .g { background: #fff3cd; color: #664d03; }
+    .off { background: #e2e3e5; color: #41464b; }
+    .req-off { background: #fee2e2; color: #991b1b; }
+    .note { font-size: 0.75rem; border-radius: 4px; padding: 2px 4px; display:block; margin-top:4px; }
+    .summary { margin-top: 20px; }
+    .summary table { width: 100%; border-collapse: collapse; }
+    .summary th, .summary td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    .summary th { background: #f1f1f1; }
+    #pen { background-color: #fee2e2; color: #991b1b; border: none; padding: 8px 12px; display: flex; justify-content:
+    center; border-radius: 5px; cursor: pointer; font-size: 0.9rem; transition: background-color 0.2s; }
+    .legend { display:flex; gap:8px; align-items:center; margin-top:8px; }
+    .legend div { font-size:0.85rem; padding:4px 8px; border-radius:6px; }
+    </style>
 
 
 </head>
@@ -295,299 +168,253 @@
       fetch("/tree")
         .then(response => response.json()) // convert response to JSON
         .then(data => {
+          console.log("API Response:", data);
         })
         .catch(error => {
           console.error(" Error fetching data:", error);
         });
     </script>
 
-    <!-- Calendar -->
-    <div class="bg-white rounded-xl shadow-md p-6">
-      <h2 class="text-xl font-semibold mb-4 text-gray-800">Roster Calendar</h2>
-      <div class="calendar">
-        <div class="calendar-header">
-          <div>
-            <button class="nav-button mr-2 p-2 rounded border" onclick="changeMonth(-1)">← Previous</button>
-            <button class="nav-button p-2 rounded border" onclick="changeMonth(1)">Next →</button>
-          </div>
-          <span id="monthName" class="month-title font-medium"></span>
-          <div class="legend">
-            <div class="s1">S1</div>
-            <div class="s2">S2</div>
-            <div class="s3">S3</div>
-            <div class="g">G</div>
-            <div class="off">Normal Off</div>
-            <div class="req-off">Requested Off</div>
-          </div>
+  <!-- Calendar -->
+  <div class="bg-white rounded-xl shadow-md p-6">
+    <h2 class="text-xl font-semibold mb-4 text-gray-800">Roster Calendar</h2>
+    <div class="calendar">
+      <div class="calendar-header">
+        <div>
+          <button class="nav-button mr-2 p-2 rounded border" onclick="changeMonth(-1)">← Previous</button>
+          <button class="nav-button p-2 rounded border" onclick="changeMonth(1)">Next →</button>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Sun</th>
-              <th>Mon</th>
-              <th>Tue</th>
-              <th>Wed</th>
-              <th>Thu</th>
-              <th>Fri</th>
-              <th>Sat</th>
-            </tr>
-          </thead>
-          <tbody id="calendarBody"></tbody>
-        </table>
+        <span id="monthName" class="month-title font-medium"></span>
+        <div class="legend">
+          <div class="s1">S1</div>
+          <div class="s2">S2</div>
+          <div class="s3">S3</div>
+          <div class="g">G</div>
+          <div class="off">Normal Off</div>
+          <div class="req-off">Requested Off</div>
+        </div>
       </div>
-
-      <div class="summary mt-6">
-        <h3 class="text-lg font-semibold mb-2">Monthly Summary</h3>
-        <div id="summaryTable"></div>
-      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Sun</th>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+          </tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+      </table>
     </div>
 
-    <script>
-      // Team members and Night Limits
-      let MEMBERS = [];
-      const NIGHT_LIMIT = { "Tharani": 4, "Haneesha": 4, "Sandhuja": 7, "Lokesh": Infinity };
+    <div class="summary mt-6">
+      <h3 class="text-lg font-semibold mb-2">Monthly Summary</h3>
+      <div id="summaryTable"></div>
+    </div>
+  </div>
 
-      // Requested Leaves
-      let currentMonth = new Date().getMonth();
-      let currentYear = new Date().getFullYear();
-      let requestedLeaves = {};
+  <script>
+    // Team members and Night Limits
+    let MEMBERS = [];
+    const NIGHT_LIMIT = { "Tharani": 4, "Haneesha": 4, "Sandhuja": 7, "Lokesh": Infinity };
 
-      // Fetch team members from JSON file
-      async function fetchTeamMembers() {
-        try {
-          const response = await fetch('/team');
-          const data = await response.json();
-          MEMBERS = data.members;
-          populateMemberSelect();
-        } catch (error) {
-          console.error('Error fetching team members:', error);
-        }
+    // Requested Leaves
+    let currentMonth = new Date().getMonth();
+    let currentYear = new Date().getFullYear();
+    let requestedLeaves = {};
+
+    // Fetch team members from JSON file
+    async function fetchTeamMembers() {
+      try {
+        const response = await fetch('/team');
+        const data = await response.json();
+        MEMBERS = data.members;
+        populateMemberSelect();
+      } catch (error) {
+        console.error('Error fetching team members:', error);
+      }
+    }
+
+    // Populate member select dropdown
+    function populateMemberSelect() {
+      const select = document.querySelector('select[name="member"]');
+      while (select.children.length > 1) {
+        select.removeChild(select.lastChild);
+      }
+      
+      MEMBERS.forEach(member => {
+        const option = document.createElement('option');
+        option.value = member.toLowerCase();
+        option.textContent = member;
+        select.appendChild(option);
+      });
+    }
+
+    async function loadLeaves() {
+      try {
+        const res = await fetch('/leaves');
+        if (!res.ok) throw new Error();
+        const arr = await res.json();
+        requestedLeaves = {};
+        arr.forEach(l => {
+          if (!l.date || !l.member) return;
+          requestedLeaves[l.date] = requestedLeaves[l.date] || [];
+          requestedLeaves[l.date].push(capitalize(l.member));
+        });
+      } catch {
+        requestedLeaves = {};
+      }
+    }
+
+    function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+// Generates shifts
+    function generateAssignments(month, year) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const days = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(year, month, d);
+        const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const weekday = date.getDay();
+        days.push({ day:d, iso, weekday, assignments:{}, offSlots:(weekday===0||weekday===6)?2:1 });
       }
 
-      // Populate member select dropdown
-      function populateMemberSelect() {
-        const select = document.querySelector('select[name="member"]');
-        while (select.children.length > 1) {
-          select.removeChild(select.lastChild);
-        }
-
-        MEMBERS.forEach(member => {
-          const option = document.createElement('option');
-          option.value = member.toLowerCase();
-          option.textContent = member;
-          select.appendChild(option);
-        });
+      const weekendCount = days.filter(x => x.weekday===0||x.weekday===6).length;
+      const requestedPerPerson = {}; MEMBERS.forEach(m=>requestedPerPerson[m]=0);
+      for (const d of days) {
+        const arr = requestedLeaves[d.iso]||[];
+        arr.forEach(name => { if (requestedPerPerson[name]!==undefined) requestedPerPerson[name]++; });
       }
 
-      async function loadLeaves() {
-        try {
-          const res = await fetch('/leaves');
-          if (!res.ok) throw new Error();
-          const arr = await res.json();
-          requestedLeaves = {};
-          arr.forEach(l => {
-            if (!l.date || !l.member) return;
-            requestedLeaves[l.date] = requestedLeaves[l.date] || [];
-            requestedLeaves[l.date].push(capitalize(l.member));
-          });
-        } catch {
-          requestedLeaves = {};
+      const remainingOffs = {}; MEMBERS.forEach(m=>remainingOffs[m]=Math.max(0,weekendCount-(requestedPerPerson[m]||0)));
+      const counters={}; MEMBERS.forEach(m=>counters[m]={work:0,off:0,s3:0});
+
+      // place offs first (requested + distribute normal)
+      days.forEach(d=>{
+        const arr=requestedLeaves[d.iso]||[];
+        arr.forEach(name=>{ if(MEMBERS.includes(name)){ d.assignments[name]={type:'off',requested:true}; counters[name].off++; }});
+      });
+
+      days.forEach(d=>{
+        let need=d.offSlots-Object.values(d.assignments).filter(a=>a.type==='off').length;
+        if(need>0){
+          const cands=MEMBERS.filter(m=>!d.assignments[m]);
+          cands.sort((a,b)=>remainingOffs[b]-remainingOffs[a]);
+          for(let i=0;i<need&&i<cands.length;i++){d.assignments[cands[i]]={type:'off'};remainingOffs[cands[i]]--;counters[cands[i]].off++;}
         }
+      });
+
+      const nightQuota={...NIGHT_LIMIT};
+      const weekdayCount=days.filter(d=>d.weekday!==0&&d.weekday!==6).length;
+      let totalNightShifts=weekdayCount;
+      let sumCaps=0; for(const m of MEMBERS){ if(nightQuota[m]!==Infinity) sumCaps+=nightQuota[m]; }
+      if(sumCaps<totalNightShifts&&nightQuota['Lokesh']===Infinity) nightQuota['Lokesh']=totalNightShifts-sumCaps;
+
+      function chooseS3(cands){
+        cands.sort((a,b)=> (counters[a].s3-counters[b].s3)||(counters[a].work-counters[b].work));
+        for(const c of cands){ if(counters[c].s3<nightQuota[c]) return c; }
+        return cands[0];
       }
 
-      function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
-      // Generates shifts
-      function generateAssignments(month, year) {
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const days = [];
-        for (let d = 1; d <= daysInMonth; d++) {
-          const date = new Date(year, month, d);
-          const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const weekday = date.getDay();
-          days.push({ day: d, iso, weekday, assignments: {}, offSlots: (weekday === 0 || weekday === 6) ? 2 : 1 });
+      days.forEach(d=>{
+        const working=MEMBERS.filter(m=>!(d.assignments[m]&&d.assignments[m].type==='off'));
+        if(d.weekday===6){
+          const w=working.slice().sort((a,b)=>counters[a].work-counters[b].work);
+          d.assignments[w[0]]={type:'S1'}; counters[w[0]].work++;
+          d.assignments[w[1]]={type:'S2'}; counters[w[1]].work++;
+        } else if(d.weekday===0){
+          const w=working.slice().sort((a,b)=>counters[a].work-counters[b].work);
+          d.assignments[w[0]]={type:'G'}; counters[w[0]].work++;
+          d.assignments[w[1]]={type:'G'}; counters[w[1]].work++;
+        } else {
+          const s3=chooseS3(working.slice());
+          d.assignments[s3]={type:'S3'}; counters[s3].s3++; counters[s3].work++;
+          const rest=working.filter(x=>x!==s3).sort((a,b)=>counters[a].work-counters[b].work);
+          d.assignments[rest[0]]={type:'S1'}; counters[rest[0]].work++;
+          d.assignments[rest[1]]={type:'S2'}; counters[rest[1]].work++;
         }
+      });
 
-        const weekendCount = days.filter(x => x.weekday === 0 || x.weekday === 6).length;
-        const requestedPerPerson = {}; MEMBERS.forEach(m => requestedPerPerson[m] = 0);
-        // for (const d of days) {
-        //   const arr = requestedLeaves[d.iso] || [];
-        //   arr.forEach(name => { if (requestedPerPerson[name] !== undefined) requestedPerPerson[name]++; });
-        // }
+      const summary=MEMBERS.map(m=>({member:m,work:counters[m].work,off:counters[m].off,s3:counters[m].s3}));
+      return {days,summary,monthInfo:{month,year,daysInMonth}};
+    }
 
-        for (const d of days) {
-          const arr = requestedLeaves[d.iso] || [];
-          arr.forEach(name => {
-            if (requestedPerPerson[name] !== undefined) {
-              requestedPerPerson[name]++;
-            }
-          });
-        }
-        let remainingOffs = {};
-        // MEMBERS.forEach(m=>remainingOffs[m]=Math.max(0,weekendCount-(requestedPerPerson[m]||0)));
-        MEMBERS.forEach(m => {
-          const calculatedValue = weekendCount - (requestedPerPerson[m] || 0);
+    function renderCalendar(assignData){
+  const {days,summary,monthInfo}=assignData;
+  const calendarBody=document.getElementById('calendarBody');
+  const monthName=document.getElementById('monthName');
+  const today=new Date();
+  monthName.textContent=new Date(monthInfo.year,monthInfo.month)
+    .toLocaleString('default',{month:'long',year:'numeric'});
 
-          remainingOffs[m] = Math.max(0, calculatedValue);
-        });
-        let counters = {}; MEMBERS.forEach(m => counters[m] = { work: 0, off: 0, s3: 0 });
-        console.log(counters);
-        // place offs first (requested + distribute normal)
-        days.forEach(d => {
-          let arr = requestedLeaves[d.iso] || [];
-          arr.forEach(name => {
-            if (MEMBERS.includes(name)) {
-              d.assignments[name] = { type: 'off', requested: true };
+  calendarBody.innerHTML='';
+  let row=document.createElement('tr');
+  const firstDay=new Date(monthInfo.year,monthInfo.month,1).getDay();
+  for(let i=0;i<firstDay;i++) row.appendChild(document.createElement('td'));
 
-              // This is the key line to debug.
-              // Check if counters[name] is defined
+  days.forEach(d=>{
+    const cell=document.createElement('td');
+    cell.innerHTML=`<div class="day-number">${d.day}</div>`;
+    if(d.day===today.getDate()&&monthInfo.month===today.getMonth()&&monthInfo.year===today.getFullYear()) 
+      cell.classList.add('today');
 
-              // Add a check to initialize it if it doesn't exist
-              if (counters[name] && typeof counters[name].off !== 'number') {
-                console.error(`Error: 'off' property is not a number for counters[${name}]`);
-              }
-
-              counters[name].off++;
-            }
-          });
-        });
-        console.log(counters);
-        days.forEach(d => {
-          let need = d.offSlots - Object.values(d.assignments).filter(a => a.type === 'off').length;
-          if (need > 0) {
-            const cands = MEMBERS.filter(m => !d.assignments[m]);
-            cands.sort((a, b) => remainingOffs[b] - remainingOffs[a]);
-            // for (let i = 0; i < need && i < cands.length; i++) { d.assignments[cands[i]] = { type: 'off' }; remainingOffs[cands[i]]--; counters[cands[i]].off++; }
-            for (let i = 0; i < need && i < cands.length; i++) {
-              const cand = cands[i];
-              if (remainingOffs[cand] > 0) {
-                d.assignments[cand] = { type: 'off' };
-                remainingOffs[cand]--;
-                counters[cand].off++;
-              }
-            }
-          }
-        });
-        console.log(counters);
-        const nightQuota = { ...NIGHT_LIMIT };
-        const weekdayCount = days.filter(d => d.weekday !== 0 && d.weekday !== 6).length;
-        let totalNightShifts = weekdayCount;
-        let sumCaps = 0; for (const m of MEMBERS) { if (nightQuota[m] !== Infinity) sumCaps += nightQuota[m]; }
-        if (sumCaps < totalNightShifts && nightQuota['Lokesh'] === Infinity) nightQuota['Lokesh'] = totalNightShifts - sumCaps;
-
-        function chooseS3(cands) {
-          cands.sort((a, b) => (counters[a].s3 - counters[b].s3) || (counters[a].work - counters[b].work));
-          for (const c of cands) { if (counters[c].s3 < nightQuota[c]) return c; }
-          return cands[0];
-        }
-        console.log(days);
-        days.forEach(d => {
-          const working = MEMBERS.filter(m => !(d.assignments[m] && d.assignments[m].type === 'off'));
-
-          // Step 1: Count all working days
-          // This ensures everyone who is not on 'off' gets their 'work' counter incremented
-          working.forEach(m => {
-            counters[m].work++;
-          });
-
-          // Step 2: Assign specific shifts
-          if (d.weekday === 6) { // Saturday
-            const w = working.slice().sort((a, b) => counters[a].work - counters[b].work);
-            d.assignments[w[0]] = { type: 'S1' };
-            d.assignments[w[1]] = { type: 'S2' };
-          } else if (d.weekday === 0) { // Sunday
-            const w = working.slice().sort((a, b) => counters[a].work - counters[b].work);
-            d.assignments[w[0]] = { type: 'G' };
-            d.assignments[w[1]] = { type: 'G' };
-          } else { // Weekdays
-            const s3 = chooseS3(working.slice());
-            d.assignments[s3] = { type: 'S3' };
-            counters[s3].s3++; // Increment S3 counter here, as it's a specific type
-
-            const rest = working.filter(x => x !== s3).sort((a, b) => counters[a].work - counters[b].work);
-            d.assignments[rest[0]] = { type: 'S1' };
-            d.assignments[rest[1]] = { type: 'S2' };
-          }
-        });
-
-        const summary = MEMBERS.map(m => ({ member: m, work: counters[m].work, off: counters[m].off, s3: counters[m].s3 }));
-        return { days, summary, monthInfo: { month, year, daysInMonth } };
+    // sort assignments by shift order
+    const order = { "S1":1, "S2":2, "S3":3, "G":1, "off":9 };
+    const assigns = [];
+    for(const m of MEMBERS){
+      const a=d.assignments[m];
+      if(a){
+        assigns.push({member:m,...a});
+      } else {
+        assigns.push({member:m,type:"-"});
       }
+    }
+    assigns.sort((a,b)=>(order[a.type]||8)-(order[b.type]||8));
 
-      function renderCalendar(assignData) {
-        console.log(assignData);
-        const { days, summary, monthInfo } = assignData;
-        const calendarBody = document.getElementById('calendarBody');
-        const monthName = document.getElementById('monthName');
-        const today = new Date();
-        monthName.textContent = new Date(monthInfo.year, monthInfo.month)
-          .toLocaleString('default', { month: 'long', year: 'numeric' });
-
-        calendarBody.innerHTML = '';
-        let row = document.createElement('tr');
-        const firstDay = new Date(monthInfo.year, monthInfo.month, 1).getDay();
-        for (let i = 0; i < firstDay; i++) row.appendChild(document.createElement('td'));
-
-        days.forEach(d => {
-          const cell = document.createElement('td');
-          cell.innerHTML = `<div class="day-number">${d.day}</div>`;
-          if (d.day === today.getDate() && monthInfo.month === today.getMonth() && monthInfo.year === today.getFullYear())
-            cell.classList.add('today');
-
-          // sort assignments by shift order
-          const order = { "S1": 1, "S2": 2, "S3": 3, "G": 1, "off": 9 };
-          const assigns = [];
-          for (const m of MEMBERS) {
-            const a = d.assignments[m];
-            if (a) {
-              assigns.push({ member: m, ...a });
-            } else {
-              assigns.push({ member: m, type: "-" });
-            }
-          }
-          assigns.sort((a, b) => (order[a.type] || 8) - (order[b.type] || 8));
-
-          assigns.forEach(a => {
-            const el = document.createElement('div');
-            el.classList.add('note');
-            if (a.type === "off") {
-              el.textContent = `${a.member}: OFF`;
-              el.classList.add(a.requested ? 'req-off' : 'off');
-            } else if (a.type === "S1" || a.type === "S2" || a.type === "S3" || a.type === "G") {
-              el.textContent = `${a.member}: ${a.type}`;
-              if (a.type === "S1") el.classList.add('s1');
-              if (a.type === "S2") el.classList.add('s2');
-              if (a.type === "S3") el.classList.add('s3');
-              if (a.type === "G") el.classList.add('g');
-            } else {
-              el.textContent = `${a.member}: -`;
-            }
-            cell.appendChild(el);
-          });
-
-          row.appendChild(cell);
-          if ((d.day + firstDay) % 7 === 0) { calendarBody.appendChild(row); row = document.createElement('tr'); }
-        });
-        if (row.children.length > 0) calendarBody.appendChild(row);
-
-        // summary stays same
-        const summaryTable = document.getElementById('summaryTable');
-        let html = '<table class="w-full text-sm"><thead><tr><th>Member</th><th>Working Days</th><th>Offs</th><th>S3 (Nights)</th></tr></thead><tbody>';
-        summary.forEach(s => { html += `<tr><td>${s.member}</td><td>${s.work}</td><td>${s.off}</td><td>${s.s3}</td></tr>`; });
-        html += '</tbody></table>';
-        summaryTable.innerHTML = html;
+    assigns.forEach(a=>{
+      const el=document.createElement('div'); 
+      el.classList.add('note');
+      if(a.type==="off"){
+        el.textContent=`${a.member}: OFF`;
+        el.classList.add(a.requested?'req-off':'off');
+      } else if(a.type==="S1"||a.type==="S2"||a.type==="S3"||a.type==="G"){
+        el.textContent=`${a.member}: ${a.type}`;
+        if(a.type==="S1") el.classList.add('s1');
+        if(a.type==="S2") el.classList.add('s2');
+        if(a.type==="S3") el.classList.add('s3');
+        if(a.type==="G")  el.classList.add('g');
+      } else {
+        el.textContent=`${a.member}: -`;
       }
+      cell.appendChild(el);
+    });
+
+    row.appendChild(cell);
+    if((d.day+firstDay)%7===0){ calendarBody.appendChild(row); row=document.createElement('tr'); }
+  });
+  if(row.children.length>0) calendarBody.appendChild(row);
+
+  // summary stays same
+  const summaryTable=document.getElementById('summaryTable');
+  let html='<table class="w-full text-sm"><thead><tr><th>Member</th><th>Working Days</th><th>Offs</th><th>S3 (Nights)</th></tr></thead><tbody>';
+  summary.forEach(s=>{ html+=`<tr><td>${s.member}</td><td>${s.work}</td><td>${s.off}</td><td>${s.s3}</td></tr>`; });
+  html+='</tbody></table>';
+  summaryTable.innerHTML=html;
+}
 
 
-      async function generateCalendar(month = currentMonth, year = currentYear) { await loadLeaves(); const data = generateAssignments(month, year); renderCalendar(data); }
-      function changeMonth(offset) { currentMonth += offset; if (currentMonth < 0) { currentMonth = 11; currentYear--; } if (currentMonth > 11) { currentMonth = 0; currentYear++; } generateCalendar(currentMonth, currentYear); }
-
-      // Initialize
-      async function init() {
-        await fetchTeamMembers();
-        generateCalendar();
-      }
-      init();
-    </script>
+        async function generateCalendar(month=currentMonth,year=currentYear){ await loadLeaves(); const data=generateAssignments(month,year); renderCalendar(data); }
+    function changeMonth(offset){ currentMonth+=offset; if(currentMonth<0){currentMonth=11;currentYear--;} if(currentMonth>11){currentMonth=0;currentYear++;} generateCalendar(currentMonth,currentYear); }
+    
+    // Initialize
+    async function init() {
+      await fetchTeamMembers();
+      generateCalendar();
+    }
+    init();
+  </script>
 </body>
-
 </html>
+
