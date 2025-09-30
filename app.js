@@ -3,6 +3,7 @@ import bodyParser from "body-parser";
 import path from "path";
 import { fileURLToPath } from "url";
 import { MongoClient, ObjectId } from "mongodb";
+import fs from "fs";
 
 const app = express();
 const PORT = 2002;
@@ -25,11 +26,15 @@ app.set("views", path.join(__dirname, "views"));
 app.use('/views', express.static(path.join(__dirname, 'views')));
 
 // Routes
-app.get("/", (req, res) => res.render("form"));
+app.get("/", (req, res) => {
+  const teamData = JSON.parse(fs.readFileSync(path.join(__dirname, "views", "team.json"), "utf8"));
+  res.render("form", { teamMembers: teamData.members });
+});
 
 // Serve team.json
 app.get("/team", (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "team.json"));
+  const teamData = JSON.parse(fs.readFileSync(path.join(__dirname, "views", "team.json"), "utf8"));
+  res.json(teamData);
 });
 
 // Insert data
@@ -131,7 +136,8 @@ app.get("/getdata", async (req, res) => {
     const collection = db.collection(collectionName);
 
     const result = await collection.find({}).toArray();
-    res.render("page", { result });
+    const teamData = JSON.parse(fs.readFileSync(path.join(__dirname, "views", "team.json"), "utf8"));
+    res.render("page", { result, teamMembers: teamData.members });
   } catch (err) {
     console.error(err);
     res.status(500).send("Error fetching data");

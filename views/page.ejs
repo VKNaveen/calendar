@@ -64,7 +64,11 @@
 
         <div class="mb-3">
           <label class="block text-gray-600">Member</label>
-          <input type="text" id="editMember" name="member" class="w-full border rounded px-3 py-2">
+          <select id="editMember" name="member" class="w-full border rounded px-3 py-2">
+            <% teamMembers.forEach(member => { %>
+              <option value="<%= member %>"><%= member %></option>
+            <% }); %>
+          </select>
         </div>
 
         <div class="mb-3">
@@ -107,6 +111,27 @@
     function closeEditModal() {
       document.getElementById("editModal").classList.add("hidden");
     }
+
+    // Load team members dynamically
+    async function loadTeamMembers() {
+      try {
+        const response = await fetch('/team');
+        const data = await response.json();
+        const select = document.getElementById('editMember');
+        select.innerHTML = '';
+        data.members.forEach(member => {
+          const option = document.createElement('option');
+          option.value = member;
+          option.textContent = member;
+          select.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Error loading team members:', error);
+      }
+    }
+
+    // Load team members on page load
+    loadTeamMembers();
 
     // Handle Edit Submit
     document.getElementById("editForm").addEventListener("submit", async (e) => {
